@@ -1,0 +1,24 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Dance', href: '/arts/dance/' },
+  { label: 'Grand Pas de Deux 2024', href: '/arts/dance/gp2024/' },
+];
+---
+
+<Docs title="Grand Pas de Deux 2024" sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p class="text-xl mb-6 fade-in" style="color: var(--text-secondary);"><i>The Nutcracker</i> · Cardinal Ballet Company · <time datetime="2024-12-08">December 8, 2024</time></p>
+
+  <div class="fade-in">
+    <p>It was already tech week when a friend was injured and I stepped in to dance the Grand Pas de Deux. It’s a testament to Madi Yeung’s skill as a partner that we managed to put it together in a matter of days. I had a blast.</p>
+
+    <div class="youtube-embed">
+      <iframe title="Grand Pas de Deux 2024 performed by Donovan Jasper" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/H4ACDRLmPyc?start=3592" allowfullscreen></iframe>
+    </div>
+<p class="recording-link"><a href="https://www.youtube.com/watch?v=H4ACDRLmPyc&amp;t=3592s" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+  </div>
+</Docs>

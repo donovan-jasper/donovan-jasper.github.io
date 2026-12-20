@@ -1,0 +1,181 @@
+<dialog class="photo-viewer" aria-label="Enlarged photograph" aria-describedby="viewer-position">
+  <span id="viewer-position" role="status" aria-atomic="true"></span>
+  <button class="viewer-close" autofocus aria-label="Close photo"><span aria-hidden="true">×</span></button>
+  <button class="previous" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg></button>
+  <button class="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg></button>
+  <figure>
+    <img alt="" hidden />
+    <div class="clip-frame" hidden>
+      <video muted playsinline controls></video>
+      <img class="held-pose" alt="" />
+    </div>
+    <figcaption></figcaption>
+  </figure>
+</dialog>
+<style>
+  dialog { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 4rem 5vw 2rem; background: #0d0d0cf7; color: #f0eee8; }
+  #viewer-position {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  dialog::backdrop { background: #0d0d0c; }
+  figure { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+  [hidden] { display:none!important }
+  .clip-frame {position:relative;width:100%;height:calc(100% - 3rem);min-height:0}
+  .clip-frame video, .clip-frame .held-pose {position:absolute;inset:0;width:100%;height:100%;max-height:none}
+  .clip-frame .held-pose {opacity:0;pointer-events:none}
+  video, img { min-height: 0; max-height: calc(100% - 3rem); max-width: 100%; object-fit: contain; }
+  figcaption { text-align: center; font: .85rem/1.5 var(--font-body); }
+  .viewer-close { position: absolute; right: 2rem; top: 1rem; background: none; color: inherit; border: none; padding: .6rem; cursor: pointer; font: .85rem var(--font-body); display: flex; align-items: center; gap: 1rem; }
+  .viewer-close:focus-visible { outline: 2px solid #f0eee8; outline-offset: 4px; }
+  .viewer-close span { font-size: 1.6rem; }
+  dialog[open] figure > img { animation: photo-expand .35s cubic-bezier(.2,.7,.2,1); }
+  @keyframes photo-expand { from { transform: scale(.94); opacity: .5; } to { transform: scale(1); opacity: 1; } }
+  dialog {background:#0b110ff7;touch-action:pan-y pinch-zoom}
+  dialog button{z-index:1;position:absolute;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;background:#12181399;color:var(--text-primary);top:50%;transform:translateY(-50%);padding:0}
+  dialog button.viewer-close{right:12px;top:12px;transform:none;justify-content:center}
+  button.previous{left:12px}
+  button.next{right:12px}
+  button svg{width:22px;stroke:currentColor;stroke-width:1.35;fill:none}
+  button:hover{background:#324238}
+  figure{margin:0}
+  @media(max-width:800px){dialog{padding:64px 0 52px}dialog button.previous,dialog button.next{top:auto;bottom:8px;transform:none}}
+  @media(prefers-reduced-motion:reduce){dialog[open] img{animation:none}}
+</style>
+<script>
+  let dispose: (() => void) | undefined;
+  function initPhotos() {
+    dispose?.();
+    const dialog = document.querySelector<HTMLDialogElement>('.photo-viewer');
+    if (!dialog) return;
+    const controller = new AbortController();
+    const {signal} = controller;
+    let trigger: HTMLElement | null = null;
+    let previousOverflow = '';
+    const image = dialog.querySelector('img')!;
+    const movie = dialog.querySelector('video')!;
+    const frame=dialog.querySelector<HTMLElement>('.clip-frame')!;
+    const pose=frame.querySelector('img')!;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let startTimer:number|undefined;
+    let fade:Animation|undefined;
+    function cancelPreview(){
+      window.clearTimeout(startTimer);
+      fade?.cancel();
+      fade=undefined;
+    }
+    reduced.addEventListener('change',()=>{
+      if(!reduced.matches || !dialog.open || frame.hidden) return;
+      cancelPreview();
+      // Restore the selected poster and leave native play available on request.
+      movie.pause();
+      movie.load();
+    },{signal});
+    // Keep manual playback and native seeking in control of the player.
+    movie.addEventListener('play',cancelPreview,{signal});
+    movie.addEventListener('seeking',cancelPreview,{signal});
+    movie.addEventListener('ended',()=>{
+      if(!dialog.open || frame.hidden || reduced.matches)return;
+      // Cover the native player while it resets to the selected poster.
+      fade=pose.animate([{opacity:0},{opacity:1}],{duration:650,easing:'ease',fill:'forwards'});
+      fade.onfinish=()=>{
+        if(!movie.ended || !dialog.open)return;
+        movie.preload='auto';
+        movie.load();
+      };
+    },{signal});
+    movie.addEventListener('loadeddata',()=>{
+      if(fade?.playState==='finished') startTimer=window.setTimeout(cancelPreview,600);
+    },{signal});
+    const caption = dialog.querySelector('figcaption')!;
+    const position = dialog.querySelector('#viewer-position')!;
+    const links=Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-photo]'));
+    let index=0;
+    function showStill(link:HTMLAnchorElement) {
+      cancelPreview();
+      frame.hidden=true;
+      image.src=link.href;
+      image.alt=link.querySelector('img')?.alt||'';
+      image.hidden=false;
+    }
+    movie.addEventListener('error',()=>{
+      const link=links[index];
+      if (!dialog.open || !movie.error || frame.hidden || !link?.dataset.movie) return;
+      // A failed clip still has its approved final pose and photo controls.
+      if (movie.getAttribute('src')===link.dataset.movie) showStill(link);
+    },{signal});
+    const navigate=(next:number)=>{
+      index=(next+links.length)%links.length;
+      const link=links[index];
+      cancelPreview();
+      movie.pause();
+      const src=link.dataset.movie;
+      if(src){
+        image.hidden=true;
+        frame.hidden=false;
+        pose.src=movie.poster=link.href;
+        movie.preload='metadata';
+        movie.src=src;
+        movie.setAttribute('aria-label',link.querySelector('img')?.alt||'Performance');
+        if(!reduced.matches) startTimer=window.setTimeout(()=>{
+          if(dialog.open && !reduced.matches && !document.hidden) movie.play().catch(()=>{});
+        },750);
+      } else {
+        showStill(link);
+      }
+      caption.textContent=link.dataset.caption||'';
+      // Announce navigation without moving focus or overlaying the photograph.
+      const description=link.querySelector('img')?.alt || caption.textContent;
+      position.textContent=`Photo ${index+1} of ${links.length}. ${description}`;
+    };
+    dialog.querySelector('.previous')!.addEventListener('click',()=>navigate(index-1),{signal});
+    dialog.querySelector('.next')!.addEventListener('click',()=>navigate(index+1),{signal});
+    dialog.addEventListener('keydown',event=>{
+      if(event.target===movie)return;
+      if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+        event.preventDefault();navigate(index+(event.key==='ArrowRight'?1:-1));
+      }
+    },{signal});
+    let swipeStart: Touch | undefined;
+    dialog.addEventListener('touchstart',event=>{
+      swipeStart=undefined;
+      if (event.touches.length!==1 || (window.visualViewport?.scale ?? 1)>1) return;
+      const touch=event.touches[0];
+      // Leave the native video controls and seek bar to the browser.
+      if (event.target===movie && touch.clientY>=movie.getBoundingClientRect().bottom-72) return;
+      if (event.target instanceof Element && event.target.closest('button')) return;
+      swipeStart=touch;
+    },{passive:true,signal});
+    dialog.addEventListener('touchcancel',()=>{swipeStart=undefined;},{passive:true,signal});
+    dialog.addEventListener('touchend',event=>{
+      const start=swipeStart;
+      swipeStart=undefined;
+      if (!start || event.touches.length) return;
+      const end=event.changedTouches[0];
+      const dx=end.clientX-start.clientX, dy=end.clientY-start.clientY;
+      if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)) navigate(index+(dx>0?-1:1));
+    },{passive:true,signal});
+    links.forEach((link,i) => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = link;
+        navigate(i);
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        dialog.showModal();
+      }, {signal});
+    });
+    dialog.querySelector('button')!.addEventListener('click', () => dialog.close(), {signal});
+    dialog.addEventListener('click', e => { if (e.target === dialog || e.target === dialog.querySelector('figure')) dialog.close(); }, {signal});
+    dialog.addEventListener('close', () => {
+      cancelPreview();
+      movie.pause();
+      movie.removeAttribute('src');
+      movie.load();
+      document.body.style.overflow = previousOverflow;
+      trigger?.focus({preventScroll:true});
+      trigger = null;
+    }, {signal});
+    dispose = () => { cancelPreview(); if (dialog.open) dialog.close(); controller.abort(); };
+  }
+  document.addEventListener('astro:page-load', initPhotos);
+  document.addEventListener('astro:before-swap', () => { dispose?.(); dispose = undefined; });
+</script>

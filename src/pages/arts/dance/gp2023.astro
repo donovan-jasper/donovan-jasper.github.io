@@ -1,0 +1,26 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Dance', href: '/arts/dance/' },
+  { label: 'Grand Pas de Deux 2023', href: '/arts/dance/gp2023/' },
+];
+---
+
+<Docs title="Grand Pas de Deux 2023" sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p class="text-xl mb-6 fade-in" style="color: var(--text-secondary);"><i>The Nutcracker</i> · Cardinal Ballet Company · <time datetime="2023-12-10">December 10, 2023</time></p>
+
+  <div class="fade-in">
+    <p>After more than four years away from ballet, I came back to dance the Grand Pas de Deux with Emily Okabe. I’m grateful to Emily for trusting me as a partner on my first trip back to the stage.</p>
+
+    <p>The Grand Pas de Deux is the dance of the Sugar Plum Fairy and her Cavalier in the second act of Tchaikovsky’s <i>The Nutcracker</i>.</p>
+
+    <div class="youtube-embed">
+      <iframe title="Grand Pas de Deux 2023 performed by Donovan Jasper" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/AlJVXOCXmZQ?start=3498" allowfullscreen></iframe>
+    </div>
+<p class="recording-link"><a href="https://www.youtube.com/watch?v=AlJVXOCXmZQ&amp;t=3498s" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+  </div>
+</Docs>

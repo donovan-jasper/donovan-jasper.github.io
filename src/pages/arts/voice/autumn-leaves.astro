@@ -1,0 +1,22 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Voice', href: '/arts/voice/' },
+  { label: 'Autumn Leaves', href: '/arts/voice/autumn-leaves/' },
+];
+---
+<Docs title="Autumn Leaves" description="Donovan Jasper performs Autumn Leaves. Joseph Kosma · Voice and piano · November 26, 2026." sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p class="credit">Music by Joseph Kosma · English lyrics by Johnny Mercer</p>
+  <p>This Thanksgiving, I made my first foray into piano accompaniment with <i>Autumn Leaves</i>.</p>
+  <video controls playsinline preload="none" width="720" height="1280"
+    poster="/images/covers/autumn-leaves.webp" aria-label="Autumn Leaves performed by Donovan Jasper"
+    src="/video/autumn-leaves.mp4"></video>
+  <p class="credit">Voice and piano · <time datetime="2026-11-26">November 26, 2026</time></p>
+</Docs>
+<style>
+  video { display:block; width:100%; height:auto; max-width:min(100%, 40svh); margin-inline:auto; background:#101a15; }
+  .credit { margin-block:.75rem; color:var(--text-secondary); font-size:.95rem; }
+</style>

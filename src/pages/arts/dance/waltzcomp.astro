@@ -1,0 +1,23 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Dance', href: '/arts/dance/' },
+  { label: 'Cross-Step Waltz', href: '/arts/dance/waltzcomp/' },
+];
+---
+
+<Docs title="Cross-Step Waltz Competition" sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p style="color:var(--text-secondary)">Stanford Viennese Ball · <time datetime="2023-02-25">February 25, 2023</time></p>
+  <div class="fade-in">
+    <p>My friend Xinran Song and I had just danced a solo we’d helped choreograph for the <a href="/arts/dance/openingperformances/#opening-waltz-2023">opening waltz</a>. For the competition, we improvised to some rather experimental music. Neither of us had heard it before we stepped onto the floor.</p>
+
+    <div class="youtube-embed">
+      <iframe title="Cross-Step Waltz Competition performed by Donovan Jasper" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/EHnJFSyiaKg?start=781" allowfullscreen></iframe>
+    </div>
+<p class="recording-link"><a href="https://www.youtube.com/watch?v=EHnJFSyiaKg&amp;t=781s" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+  </div>
+</Docs>

@@ -1,0 +1,14 @@
+---
+import galleries from '../data/galleries.json';
+
+interface Props {parent?:string; home?:boolean}
+const parts=Astro.url.pathname.replace(/\/$/,'').split('/');parts.pop();
+const {parent=parts.join('/')+'/',home=false}=Astro.props;
+const route=parent.replace(/^\/|\/$/g,'') as keyof typeof galleries;
+const destination=Astro.props.parent==='/' ? 'Home' : galleries[route]?.title;
+const backLabel=destination ? `Back to ${destination}` : 'Back to parent page';
+---
+<header class:list={['corner-nav',{'on-home':home}]}>
+ <a class="djj-mark" href="/" aria-label="DJJ — Home"><span aria-hidden="true"></span></a>
+ {!home&&<a class="back-link" href={parent||'/'} aria-label={backLabel} title={destination ? backLabel : undefined}>←</a>}
+</header>

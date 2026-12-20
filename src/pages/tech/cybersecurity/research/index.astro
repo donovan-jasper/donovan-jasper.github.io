@@ -1,0 +1,24 @@
+---
+import Gallery from "../../../../layouts/Gallery.astro";
+---
+<Gallery route="tech/cybersecurity/research">
+  <h2 slot="heading">Co-authored papers</h2>
+  <section class="credits">
+    <h2>Acknowledgments</h2>
+    <a href="https://cdn.openai.com/pdf/231bf018-659a-494d-976c-2efdfc72b652/oai_gpt-oss_Model_Safety.pdf">
+      <span>Estimating Worst-Case Frontier Risks of Open-Weight LLMs ↗</span>
+      <small>OpenAI · <time datetime="2025-08-05">August 5, 2025</time></small>
+    </a>
+    <a href="https://cdn.openai.com/pdf/a130517e-9633-47bc-8397-969807a43a23/emergent_misalignment_paper.pdf">
+      <span>Persona Features Control Emergent Misalignment ↗</span>
+      <small>OpenAI · <time datetime="2025-06-24">June 24, 2025</time></small>
+    </a>
+  </section>
+</Gallery>
+<style>
+ h2{margin:0;padding:1.3rem 4vw;color:var(--text-secondary);font:500 .84rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+ .credits{padding:1rem 0 4rem}
+ .credits a{display:grid;gap:.6rem;margin:0 4vw;padding:1.4rem 0;border-top:1px solid var(--border);font:400 clamp(1.3rem,2.5vw,2.6rem)/1.16 var(--sans);text-decoration:none;color:var(--text-primary)}
+ .credits a:hover{color:var(--accent)}
+ small{font-size:1rem;color:var(--text-secondary)}
+</style>

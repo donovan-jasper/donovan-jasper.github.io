@@ -1,0 +1,10 @@
+---
+interface Props { title:string; href:string; image:string; movie?:string; description?:string; position?:string; ratio?:string; eager?:boolean; mobileImage?:string; images?:{src:string;alt:string}[]; }
+const {title,href,image,movie,description,position='50% 50%',ratio='3 / 2',eager=false,mobileImage,images=[]}=Astro.props;
+---
+<a class="gallery-tile" href={href} aria-label={[title,description].filter(Boolean).join(" ")} style={`--photo-ratio:${ratio};--photo-position:${position}`}>
+  <div class:list={["tile-media",{"photo-sequence":images.length>0}]}><picture>{mobileImage&&<source media="(max-width:650px)" srcset={mobileImage}/>}<img src={image} alt="" loading={eager?'eager':'lazy'} decoding="async" /></picture>
+    {movie&&<video class="tile-clip" muted playsinline preload="none" aria-hidden="true" data-src={movie}></video>}
+    {images.map((photo,i)=><img class="sequence-photo" src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={`--slide:${i+1}`} />)}</div>
+  <span class="gallery-caption"><span>{title}</span>{description&&<small>{description}</small>}<svg viewBox="0 0 32 32" class="tile-arrow" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 28 27 5M6 5h21v21"/></svg></span>
+</a>

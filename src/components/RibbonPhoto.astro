@@ -1,0 +1,18 @@
+---
+export type Photo = [id:string, alt:string, ratio:number, field:'tech'|'arts',
+  subject:'group'|'partner'|'solo', scene:string, animated?:boolean];
+interface Props { photo:Photo; deferred:boolean }
+const {photo,deferred}=Astro.props;
+const [name,alt,ratio,field,subject,scene,moving]=photo;
+import poseGroups from '../data/ribbonPoses.json';
+const pose=Object.entries(poseGroups).find(([,ids])=>ids.includes(name))?.[0];
+if(!pose) throw new Error('Missing ribbon pose for '+name);
+const still='/images/selected/'+name+'.webp';
+---
+<a class="ribbon-photo" href={still} data-field={field} data-subject={subject} data-scene={scene} data-pose={pose} data-movie={moving?`/images/selected/${name}.mp4`:undefined} data-photo data-caption="" aria-label={`Enlarge: ${alt}`} style={`--ratio:${ratio}`}>
+      <picture>
+        {deferred&&<source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />}
+        <img src={still} alt={alt} draggable="false" loading="lazy" decoding="async" />
+      </picture>
+      {moving&&<video class="living-photo" muted playsinline preload="none" aria-hidden="true" data-src={`/images/selected/${name}.mp4`}></video>}
+    </a>

@@ -1,0 +1,37 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Voice', href: '/arts/voice/' },
+  { label: 'O del mio amato ben', href: '/arts/voice/o-del-mio-amato-ben/' },
+];
+---
+<Docs title="O del mio amato ben" description="Donovan Jasper sings Stefano Donaudy’s O del mio amato ben at his voice jury, March 14, 2025." sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p class="authors"><span>Music by Stefano Donaudy</span> <span>Words by Alberto Donaudy</span></p>
+  <p>I sang this at my Stanford voice jury in March 2025. The singer moves from room to room, calling for the woman he loves. By the second verse, the whole house feels wrong. Even the fire is cold.</p>
+  <video controls playsinline preload="none" width="1152" height="648"
+    poster="/images/covers/o-del-mio-amato-ben.webp" aria-label="O del mio amato ben, sung by Donovan Jasper with piano"
+    src="/video/o-del-mio-amato-ben.mp4"></video>
+  <p class="credit">Voice jury · <time datetime="2025-03-14">March 14, 2025</time></p>
+  <section class="verses">
+    <h2>Lyrics and translation</h2>
+    <div><p lang="it">O del mio amato ben perduto incanto!<br/>Lungi è dagli occhi miei<br/>chi m’era gloria e vanto!</p><p>Oh, the lost enchantment of my beloved!<br/>Far from my sight is she<br/>who was my glory and my pride.</p></div>
+    <div><p lang="it">Or per le mute stanze<br/>sempre la cerco e chiamo<br/>con pieno il cor di speranze.<br/>La cerco invan, chiamo invan!</p><p>Now through the silent rooms<br/>I keep looking for her, calling out to her,<br/>my heart full of hope.<br/>I search in vain. I call in vain!</p></div>
+    <div><p lang="it">E il pianger m’è sì caro<br/>che di pianto sol nutro il cor.</p><p>And weeping is so dear to me<br/>that tears alone sustain my heart.</p></div>
+    <div><p lang="it">Mi sembra senza lei triste ogni loco.<br/>Notte mi sembra il giorno,<br/>mi sembra gelo il foco.</p><p>Without her, every place seems sad.<br/>Day feels like night to me,<br/>and fire like ice.</p></div>
+    <div><p lang="it">Se pur talvolta spero<br/>di darmi ad altra cura,<br/>sol mi tormenta un pensiero.<br/>Ma senza lei che farò?</p><p>Even when I hope<br/>to turn my mind to something else,<br/>one thought keeps troubling me.<br/>What will I do without her?</p></div>
+    <div><p lang="it">Mi par così la vita vana cosa<br/>senza il mio ben.</p><p>How empty life seems to me<br/>without my love.</p></div>
+    <a href="https://www.lieder.net/lieder/get_text.html?TextId=4905">Text and variants at LiederNet ↗</a>
+  </section>
+</Docs>
+<style>
+  video { display:block; width:100%; height:auto; background:#101a15; }
+  .authors { display:flex; flex-wrap:wrap; column-gap:1.5em; margin-bottom:1.25rem; }
+  .credit { margin-top:.75rem; color:var(--text-secondary); font-size:.95rem; }
+  .verses div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;border-top:1px solid var(--border);padding:1.25rem 0}
+  .verses div p{margin:0;line-height:1.6}
+  .verses div p+p{color:var(--text-secondary)}
+  @media(max-width:720px){.verses div{grid-template-columns:1fr;gap:.6rem}.verses div p+p{font-size:.96em}}
+</style>

@@ -1,0 +1,41 @@
+---
+// Equal RGB curves, sampled every 12.5% in sRGB. Preserve the stage blacks
+// and roll off the spotlights instead of multiplying the entire exposure.
+const curves = {
+  theatre: '0 .169 .325 .46 .58 .69 .795 .89 1',
+  console: '0 .154 .30 .43 .55 .66 .77 .88 1',
+  daylight: '0 .11 .227 .355 .485 .61 .73 .837 .955',
+};
+---
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
+  <defs>
+    {Object.entries(curves).map(([id,values])=>(
+      <filter id={'tone-'+id} color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues={values}/>
+          <feFuncG type="table" tableValues={values}/>
+          <feFuncB type="table" tableValues={values}/>
+        </feComponentTransfer>
+      </filter>
+    ))}
+  </defs>
+</svg>
+<style is:global>
+  img:is([src$="/coloratura-wide.jpg"],[src$="/coloratura-spotlight.jpg"],[src$="/AFN.webp"],[src$="/VE.webp"],[src$="/006.webp"],[src$="/ballet-wings.webp"]) {
+    filter:url(#tone-theatre) saturate(.96);
+  }
+  img:is([src$="/071.webp"],[src$="/074.webp"],[src$="/068.webp"],[src$="/152.webp"],[src$="/stanford-servers-1440.webp"]) {
+    filter:url(#tone-console) saturate(.91);
+  }
+  img:is([src$="/ADH.webp"],[src$="/AFX.webp"]) {
+    filter:url(#tone-daylight) saturate(.94);
+  }
+  /* Match each moving frame to its still, including in the enlarged viewer.
+     Keep video on simple compositor filters during playback. */
+  :is(img[src$="/GH-plus3.webp"],video[poster$="/GH-plus3.webp"]) {filter:brightness(1.12) saturate(.92)}
+  :is(img[src$="/EN-reaction.webp"],video[poster$="/EN-reaction.webp"]) {filter:brightness(1.11) contrast(1.04)}
+  :is(img[src$="/KG.webp"],video[poster$="/KG.webp"]) {filter:contrast(1.05) saturate(.96)}
+  :is(img[src$="/CW.webp"],video[poster$="/CW.webp"]) {filter:contrast(1.09) saturate(.9)}
+  :is(img[src$="/ACW-match.webp"],video[poster$="/ACW-match.webp"]) {filter:brightness(1.05) contrast(1.08) saturate(.92)}
+  :is(img[src$="/AA-grin.webp"],video[poster$="/AA-grin.webp"]) {filter:contrast(1.06) saturate(.86)}
+</style>

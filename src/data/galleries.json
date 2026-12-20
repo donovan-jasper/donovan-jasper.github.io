@@ -1,0 +1,263 @@
+{
+  "arts/dance": {
+    "title": "Dance",
+    "parent": "/arts/",
+    "items": [
+      {
+        "title": "Gulnare Pas 2025",
+        "href": "/arts/dance/le-corsaire/",
+        "image": "/images/selected/DD.webp",
+        "description": "Le Corsaire · Cardinal Ballet Company · May 10",
+        "position": "50% 50%",
+        "ratio": "1 / 1"
+      },
+      {
+        "title": "Rotary Waltz Finals",
+        "href": "/arts/dance/rotary-waltz/",
+        "image": "/images/selected/ABP.webp",
+        "description": "Stanford Viennese Ball · February 21, 2025",
+        "position": "50% 40%",
+        "ratio": "1.06 / 1"
+      },
+      {
+        "title": "Grand Pas de Deux 2024",
+        "href": "/arts/dance/gp2024/",
+        "image": "/images/selected/ON.webp",
+        "description": "The Nutcracker · Cardinal Ballet Company · December 8",
+        "position": "50% 50%",
+        "ratio": "1.5385 / 1"
+      },
+      {
+        "title": "Grand Pas de Deux 2023",
+        "href": "/arts/dance/gp2023/",
+        "image": "/images/selected/103.webp",
+        "description": "The Nutcracker · Cardinal Ballet Company · December 10",
+        "position": "50% 50%",
+        "ratio": "3 / 2"
+      },
+      {
+        "title": "Cross-Step Waltz Competition",
+        "href": "/arts/dance/waltzcomp/",
+        "image": "/images/selected/BD.webp",
+        "description": "Stanford Viennese Ball · February 25, 2023",
+        "position": "50% 50%",
+        "ratio": "560 / 425"
+      },
+      {
+        "title": "Opening Performances",
+        "href": "/arts/dance/openingperformances/",
+        "image": "/images/selected/161.webp",
+        "description": "Stanford Viennese Ball — 2022–2024",
+        "position": "50% 15%",
+        "ratio": "3 / 2"
+      },
+      {
+        "title": "Are You Going?",
+        "href": "/arts/dance/california-dance-classics/",
+        "image": "/images/selected/GH.webp",
+        "description": "California Dance Classics / YAGP — 2020",
+        "position": "50% 50%",
+        "ratio": "1.1126 / 1"
+      }
+    ]
+  },
+  "arts/voice": {
+    "title": "Voice",
+    "parent": "/arts/",
+    "items": [
+      {
+        "title": "Coloratura",
+        "href": "/arts/voice/coloratura/",
+        "image": "/images/editorial/coloratura-spotlight.jpg",
+        "description": "Coldplay · Ensemble OH? · December 4, 2026",
+        "position": "50% 50%",
+        "ratio": "3/4"
+      },
+      {
+        "title": "Autumn Leaves",
+        "href": "/arts/voice/autumn-leaves/",
+        "image": "/images/covers/autumn-leaves.webp",
+        "description": "Joseph Kosma · Voice and piano · November 26, 2026",
+        "position": "50% 45%",
+        "ratio": "0.72/1"
+      },
+      {
+        "title": "Coherence Without Closure",
+        "href": "/arts/voice/dichterliebe/",
+        "image": "/writing/dichterliebe-score.webp",
+        "description": "Schumann’s Dichterliebe · March 20, 2026",
+        "position": "50% 40%",
+        "ratio": "1.05/1"
+      },
+      {
+        "title": "O del mio amato ben",
+        "href": "/arts/voice/o-del-mio-amato-ben/",
+        "image": "/images/covers/o-del-mio-amato-ben.webp",
+        "description": "Stefano Donaudy · Voice jury · March 14, 2025",
+        "position": "67% 50%",
+        "ratio": "1.36/1"
+      },
+      {
+        "title": "Friends on the Other Side",
+        "href": "/arts/voice/friends-on-the-other-side/",
+        "image": "/images/covers/friends-on-the-other-side.webp",
+        "description": "Randy Newman · Voice jury · March 14, 2025",
+        "position": "50% 48%",
+        "ratio": "1.14/1"
+      },
+      {
+        "title": "The Roadside Fire",
+        "href": "/arts/voice/roadsidefire/",
+        "image": "/images/covers/roadside.webp",
+        "description": "Ralph Vaughan Williams · June 7, 2024",
+        "position": "42% 50%",
+        "ratio": "1/1"
+      },
+      {
+        "title": "Der Wanderer",
+        "href": "/arts/voice/derwanderer/",
+        "image": "/images/covers/wanderer.webp",
+        "description": "Franz Schubert · June 2, 2024",
+        "position": "33% 48%",
+        "ratio": "1.12/1"
+      },
+      {
+        "title": "Non più andrai",
+        "href": "/arts/voice/figaro/",
+        "image": "/images/selected/GX.webp",
+        "description": "Le nozze di Figaro · Mozart · March 17, 2023",
+        "position": "50% 50%",
+        "ratio": "353/433"
+      },
+      {
+        "title": "Stars",
+        "href": "/arts/voice/stars/",
+        "image": "/images/covers/stars.webp",
+        "description": "Les Misérables · March 12, 2023",
+        "position": "49% 50%",
+        "ratio": "1.09/1"
+      },
+      {
+        "title": "Flohlied",
+        "href": "/arts/voice/flohlied/",
+        "image": "/images/selected/HH-motion.webp",
+        "description": "Faust · Beethoven · March 11, 2023",
+        "position": "50% 50%",
+        "ratio": "1.2886/1"
+      }
+    ]
+  },
+  "arts": {
+    "title": "Arts",
+    "parent": "/",
+    "latest": {
+      "title": "Coloratura",
+      "href": "/arts/voice/coloratura/",
+      "image": "/images/editorial/coloratura-wide.jpg",
+      "description": "Ensemble OH? at Stanford · December 4, 2026",
+      "position": "50% 50%",
+      "ratio": "16 / 9",
+      "mobileImage": "/images/editorial/coloratura-spotlight.jpg"
+    },
+    "items": [
+      {
+        "title": "Dance",
+        "href": "/arts/dance/",
+        "image": "/images/editorial/ballet-courtyard-1440.webp",
+        "description": "",
+        "position": "50% 50%",
+        "ratio": "2 / 3"
+      },
+      {
+        "title": "Voice",
+        "href": "/arts/voice/",
+        "image": "/images/selected/006.webp",
+        "description": "",
+        "position": "50% 5%",
+        "ratio": "2 / 3"
+      }
+    ]
+  },
+  "tech": {
+    "title": "Tech",
+    "parent": "/",
+    "latest": {
+      "title": "ARTEMIS",
+      "href": "/tech/cybersecurity/research/artemis/",
+      "image": "/images/editorial/presentation-wide-1440.webp",
+      "description": "ICLR 2026 · AI agents and professional penetration testers",
+      "position": "25% 50%",
+      "ratio": "2 / 1"
+    },
+    "items": [
+      {
+        "title": "Research",
+        "href": "/tech/cybersecurity/research/",
+        "image": "/images/selected/105.webp",
+        "description": "",
+        "position": "50% 42%",
+        "ratio": "3 / 2"
+      },
+      {
+        "title": "Practice",
+        "href": "/tech/cybersecurity/",
+        "image": "/images/selected/068.webp",
+        "description": "",
+        "position": "50% 45%",
+        "ratio": "3 / 2"
+      },
+      {
+        "title": "Portfolio",
+        "href": "/tech/portfolio/",
+        "image": "/images/editorial/pi-logo.png",
+        "description": "",
+        "position": "50% 50%",
+        "ratio": "3 / 2"
+      }
+    ]
+  },
+  "tech/cybersecurity": {
+    "title": "Practice",
+    "parent": "/tech/",
+    "items": [
+      {
+        "title": "Compiled",
+        "href": "/tech/cybersecurity/hackthebox/compiled/",
+        "image": "/images/selected/157.webp",
+        "description": "Hack The Box · July 2024",
+        "position": "50% 50%",
+        "ratio": "3 / 2"
+      },
+      {
+        "title": "HotelDruid",
+        "href": "/tech/cybersecurity/hoteldruid-vulnerability/",
+        "image": "/images/editorial/japan-night-1440.webp",
+        "description": "CVE-2023-34854 · CVE published September 2026",
+        "position": "50% 35%",
+        "ratio": "3 / 2"
+      }
+    ]
+  },
+  "tech/cybersecurity/research": {
+    "title": "Research",
+    "parent": "/tech/",
+    "items": [
+      {
+        "title": "ARTEMIS",
+        "href": "/tech/cybersecurity/research/artemis/",
+        "image": "/images/editorial/server-collaboration-1440.webp",
+        "description": "ICLR 2026 · AI agents and professional penetration testers",
+        "position": "0% 50%",
+        "ratio": "3 / 2"
+      },
+      {
+        "title": "Cybench",
+        "href": "/tech/cybersecurity/research/cybench/",
+        "image": "/images/selected/141.webp",
+        "description": "ICLR 2025 · Evaluating AI cybersecurity capabilities",
+        "position": "50% 49%",
+        "ratio": "3 / 2"
+      }
+    ]
+  }
+}

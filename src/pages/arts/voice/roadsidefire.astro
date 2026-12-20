@@ -1,0 +1,42 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Voice', href: '/arts/voice/' },
+  { label: 'The Roadside Fire', href: '/arts/voice/roadsidefire/' },
+];
+---
+
+<Docs title="The Roadside Fire" sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p class="text-xl mb-6 fade-in" style="color: var(--text-secondary);">From Songs of Travel by Vaughan Williams · <time datetime="2024-06-07">June 7, 2024</time></p>
+
+  <div class="fade-in">
+    <h2>Introduction</h2>
+    <p>What can a traveler offer someone he loves? In Robert Louis Stevenson’s poem, a little fire by the road becomes a promise of home. I sang Ralph Vaughan Williams’s setting for my Stanford voice jury.</p>
+
+    <h2>Video</h2>
+    <div class="youtube-embed">
+      <iframe title="The Roadside Fire performed by Donovan Jasper" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/3DG1pVfoDY4" allowfullscreen></iframe>
+    </div>
+<p class="recording-link"><a href="https://www.youtube.com/watch?v=3DG1pVfoDY4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+
+    <h2>Lyrics</h2>
+    <table>
+      <tr>
+        <td><strong>Lyrics</strong></td>
+      </tr>
+      <tr>
+        <td>I will make you brooches and toys for your delight<br>Of bird-song at morning and star-shine at night.<br>I will make a palace fit for you and me,<br>Of green days in forests and blue days at sea.</td>
+      </tr>
+      <tr>
+        <td>I will make my kitchen, and you shall keep<br>Your room, where white flows the river, and bright blows the broom,<br>And you shall wash your linen and keep your body bright<br>In rainfall at morning and dewfall at night.</td>
+      </tr>
+      <tr>
+        <td>And this shall be for music when no one else is near,<br>The fine song for singing, the rare song to hear!<br>That only I remember, that only you admire,<br>Of the broad road that stretches and the roadside fire.</td>
+      </tr>
+    </table>
+  </div>
+</Docs>

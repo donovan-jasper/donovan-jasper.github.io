@@ -1,0 +1,25 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Dance', href: '/arts/dance/' },
+  { label: 'Rotary Waltz Finals', href: '/arts/dance/rotary-waltz/' },
+];
+---
+<Docs title="Rotary Waltz Finals" description="Angelina Lee and Donovan Jasper dance in the Rotary Waltz finals at the 2025 Stanford Viennese Ball." sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p class="credit">Stanford Viennese Ball · <time datetime="2025-02-21">February 21, 2025</time></p>
+  <p>Angelina Lee and I have been friends since freshman year. In 2025, we made the Rotary Waltz finals together.</p>
+  <p>In a rotary waltz, the couple turns around a shared center while traveling around the ballroom. Watch the size of our steps change as we trade places on the inside and outside of each turn.</p>
+  <div class="youtube-embed">
+    <iframe title="Angelina Lee and Donovan Jasper in the 2025 Rotary Waltz finals"
+      src="https://www.youtube.com/embed/dpWgSOTGgTQ?start=284&amp;end=397&amp;playsinline=1"
+      referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p class="recording-link"><a href="https://www.youtube.com/watch?v=dpWgSOTGgTQ&amp;t=284s" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+</Docs>
+<style>
+  .credit { color:var(--text-secondary); font-size:.95rem; }
+</style>

@@ -1,0 +1,14 @@
+---
+import Base from './Base.astro';
+import Nav from '../components/Nav.astro';
+interface Props {title:string;description?:string;sidebarItems?:unknown[];breadcrumbs:{label:string;href:string}[]}
+const {title,description,breadcrumbs}=Astro.props;
+const parent=breadcrumbs.at(-2)?.href||'/';
+const arts=Astro.url.pathname.startsWith('/arts/');
+---
+<Base title={title} description={description}>
+ <Nav parent={parent}/>
+ <main class:list={['reading-page',arts?'artistic':'technical']}>
+  <article class="prose"><h1>{title}</h1><slot/></article>
+ </main>
+</Base>

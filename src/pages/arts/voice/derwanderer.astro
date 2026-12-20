@@ -1,0 +1,58 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Voice', href: '/arts/voice/' },
+  { label: 'Der Wanderer', href: '/arts/voice/derwanderer/' },
+];
+---
+
+<Docs title="Der Wanderer" sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p class="text-xl mb-6 fade-in" style="color: var(--text-secondary);">By Franz Schubert · <time datetime="2024-06-02">June 2, 2024</time></p>
+
+  <div class="fade-in">
+    <h2>Introduction</h2>
+    <p>What I find so moving about Schubert’s wanderer is how vividly he remembers a country he’s never known. His roses bloom there, his friends walk there, and even his dead come back to life. For a few measures, you can almost believe he’s found his way home.</p>
+
+    <p>Then the question returns. <i lang="de">Wo?</i> Where? This time, a voice answers him. “There, where you are not, there is happiness!” The cruelty of that last line is that it will be true wherever he goes.</p>
+
+    <p>I sang “Der Wanderer,” Schubert’s setting of a poem by Georg Philipp Schmidt von Lübeck, at Kathryne Jennings’s Stanford studio recital.</p>
+
+    <h2>Video</h2>
+    <div class="youtube-embed">
+      <iframe title="Der Wanderer performed by Donovan Jasper" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/g-5uLZnd3xQ" allowfullscreen></iframe>
+    </div>
+<p class="recording-link"><a href="https://www.youtube.com/watch?v=g-5uLZnd3xQ" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+
+    <h2>Lyrics + Translation</h2>
+    <table>
+      <tr>
+        <td><strong>German Lyrics</strong></td>
+        <td><strong>English Translation</strong></td>
+      </tr>
+      <tr>
+        <td>Ich komme vom Gebirge her,<br>Es dampft das Tal, es braust das Meer.<br>Ich wandle still, bin wenig froh,<br>Und immer fragt der Seufzer: wo?</td>
+        <td>I come from the mountains,<br>The valley steams, the sea roars.<br>I wander silently, am somewhat sad,<br>And always sighs: where?</td>
+      </tr>
+      <tr>
+        <td>Die Sonne d&uuml;nkt mich hier so kalt,<br>Die Bl&uuml;te welk, das Leben alt,<br>Und was sie reden, leerer Schall,<br>Ich bin ein Fremdling &uuml;berall.</td>
+        <td>The sun seems so cold here,<br>The flowers wilted, life old,<br>And what they say, empty sound,<br>I am a stranger everywhere.</td>
+      </tr>
+      <tr>
+        <td>Wo bist du, mein geliebtes Land?<br>Gesucht, geahnt und nie gekannt!<br>Das Land, das Land, so hoffnungsgr&uuml;n,<br>Das Land, wo meine Rosen bl&uuml;hn,</td>
+        <td>Where are you, my beloved land?<br>Searched for, sensed, and never known!<br>The land, the land, so full of hope,<br>The land where my roses bloom,</td>
+      </tr>
+      <tr>
+        <td>Wo meine Freunde wandeln gehn,<br>Wo meine Toten auferstehn,<br>Das Land, das meine Sprache spricht,<br>O Land, wo bist du?</td>
+        <td>Where my friends walk,<br>Where my dead rise again,<br>The land that speaks my language,<br>O land, where are you?</td>
+      </tr>
+      <tr>
+        <td>Ich wandle still, bin wenig froh,<br>Und immer fragt der Seufzer: wo?<br>Im Geisterhauch t&ouml;nt's mir zur&uuml;ck:<br>&bdquo;Dort, wo du nicht bist, dort ist das Gl&uuml;ck!&ldquo;</td>
+        <td>I wander silently, am somewhat sad,<br>And always sighs: where?<br>In the ghostly breath it sounds back to me:<br>"There, where you are not, there is happiness!"</td>
+      </tr>
+    </table>
+  </div>
+</Docs>

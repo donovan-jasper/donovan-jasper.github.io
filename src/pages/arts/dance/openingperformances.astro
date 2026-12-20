@@ -1,0 +1,78 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Dance', href: '/arts/dance/' },
+  { label: 'Opening Performances', href: '/arts/dance/openingperformances/' },
+];
+
+const ballDates = {
+  2022: '2022-04-24',
+  2023: '2023-02-25',
+  2024: '2024-03-02',
+} as const;
+const formatDate = new Intl.DateTimeFormat('en-US', {month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const recordings = [
+  { id: 'Us06jCbVgOA', date: ballDates[2024], title: '2024 Opening Waltz', music: 'Tchaikovsky · Rose Adagio from The Sleeping Beauty' },
+  { id: 'NkYOnos24dI', date: ballDates[2024], title: '2024 Opening Polka', music: 'Johann Strauss II · Leichtes Blut, Op. 319' },
+  { id: 'y3t23kuF7FI', date: ballDates[2023], title: '2023 Opening Polka', music: 'Mendelssohn · Overture to A Midsummer Night’s Dream, Op. 21' },
+  { id: 'ck0zp-eLAUE', date: ballDates[2023], title: '2023 Opening Waltz', music: 'Richard Strauss · Der Rosenkavalier, Waltz Sequences Nos. 1 and 2' },
+  { id: '5GejdKEodj4', date: ballDates[2023], title: '2023 Invitation', music: '' },
+  { id: 'YiV58C--KWk', date: ballDates[2022], title: '2022 Opening Waltz', music: 'Berlioz · Un bal from Symphonie fantastique, Op. 14, II' },
+  { id: '4YeVJKdzM84', date: ballDates[2022], title: '2022 Opening Polka', music: 'Franz von Suppé · Overture to Ein Morgen, Mittag und Abend in Wien' },
+];
+---
+
+<Docs title="Opening Performances" sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <ball-recordings class="fade-in" style="display:block">
+    <p>I danced in the opening waltzes and polkas at Stanford’s Viennese Ball from 2022 through 2024. The <a href="#opening-waltz-2023">2023 waltz</a> has a special place here. My friend Xinran Song and I helped choreograph the solo.</p>
+
+    {recordings.map(({id,title,music,date},index)=>(
+      <Fragment>
+        <h2 id={id==='ck0zp-eLAUE' ? 'opening-waltz-2023' : undefined}>{title}</h2>
+        <p class="music"><time datetime={date}>{formatDate.format(new Date(date))}</time>{music && ` · ${music}`}</p>
+        <div class="youtube-embed">
+          <iframe hidden={index>0} title={title} referrerpolicy="strict-origin-when-cross-origin"
+            src={index===0 ? `https://www.youtube.com/embed/${id}` : undefined}
+            data-recording={index===0 ? undefined : id} allowfullscreen></iframe>
+          {index>0 && <noscript>
+            <iframe title={title} src={`https://www.youtube.com/embed/${id}`}
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </noscript>}
+        </div>
+        <p class="recording-link">
+          <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank"
+            rel="noopener noreferrer" aria-label={`Watch on YouTube — ${title}`}>Watch on YouTube ↗</a>
+        </p>
+      </Fragment>
+    ))}
+  </ball-recordings>
+  <script>
+    class BallRecordings extends HTMLElement {
+      observer = new IntersectionObserver(entries=>{
+        for(const {target,isIntersecting} of entries){
+          if(!isIntersecting) continue;
+          this.observer.unobserve(target);
+          const frame=target.querySelector<HTMLIFrameElement>('iframe[data-recording]');
+          if(!frame) continue;
+          frame.src='https://www.youtube.com/embed/'+frame.dataset.recording;
+          frame.hidden=false;
+          delete frame.dataset.recording;
+        }
+      },{rootMargin:'320px 0px'});
+
+      connectedCallback(){
+        this.querySelectorAll('iframe[data-recording]').forEach(frame=>this.observer.observe(frame.parentElement!));
+      }
+      disconnectedCallback(){this.observer.disconnect()}
+    }
+    if(!customElements.get('ball-recordings')) customElements.define('ball-recordings',BallRecordings);
+  </script>
+</Docs>
+<style>
+  ball-recordings h2{scroll-margin-top:1rem;border:0;padding:0;margin:2rem 0 .35rem;line-height:1.15}
+  ball-recordings .music{font:400 1rem/1.5 var(--font-body);color:var(--text-secondary);margin:0;text-wrap:pretty}
+</style>

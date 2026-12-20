@@ -1,0 +1,22 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Dance', href: '/arts/dance/' },
+  { label: 'Are You Going?', href: '/arts/dance/california-dance-classics/' },
+];
+---
+
+<Docs title="Are You Going?" sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <div class="fade-in">
+    <p>“Are You Going?” was the first pas de deux I had a hand in choreographing. Mekayla Garcia and I danced it to a piano arrangement of “Scarborough Fair” at California Dance Classics and Youth America Grand Prix in 2020.</p>
+
+    <div class="youtube-embed">
+      <iframe title="Are You Going? performed by Donovan Jasper" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/2MUgjtRLPuo" allowfullscreen></iframe>
+    </div>
+<p class="recording-link"><a href="https://www.youtube.com/watch?v=2MUgjtRLPuo" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+  </div>
+</Docs>

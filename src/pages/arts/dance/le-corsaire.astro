@@ -1,0 +1,24 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Dance', href: '/arts/dance/' },
+  { label: 'Gulnare Pas 2025', href: '/arts/dance/le-corsaire/' },
+];
+---
+<Docs title="Gulnare Pas 2025" description="Katie Baik and Donovan Jasper dance the Gulnare pas de deux in Cardinal Ballet Company’s 2025 evening performance of Le Corsaire." sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p class="credit"><i>Le Corsaire</i> — Cardinal Ballet Company · Evening performance · <time datetime="2025-05-10">May 10, 2025</time></p>
+  <p>I had the pleasure of dancing the Gulnare Pas from <i>Le Corsaire</i> with Katie Baik, now a professional dancer and friend (professional as well).</p>
+  <div class="youtube-embed">
+    <iframe title="Gulnare Pas from Le Corsaire, danced by Katie Baik and Donovan Jasper"
+      src="https://www.youtube.com/embed/UMxzqZwkPJc?start=950&amp;end=1175&amp;playsinline=1"
+      referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p class="recording-link"><a href="https://www.youtube.com/watch?v=UMxzqZwkPJc&amp;t=950s" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+</Docs>
+<style>
+  .credit { color:var(--text-secondary); font-size:.95rem; }
+</style>

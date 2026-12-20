@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { title:string; parent:string; pdf:string; label:string; mobileScale?:number }
+const {title,parent,pdf,label,mobileScale=1}=Astro.props;
+---
+<Base title={title}>
+<main data-reader>
+  <header>
+    <a href={parent} aria-label="Back to introduction">←</a>
+    <h1>{title}</h1>
+    <output aria-label="Current page">…</output>
+    <button type="button" aria-label="Zoom out" disabled>−</button>
+    <button type="button" aria-label="Zoom in">+</button>
+    <a href={pdf} download data-astro-reload aria-label="Download the original PDF" title="Download PDF">↓</a>
+  </header>
+  <div class="pages" tabindex="0" aria-label={label} data-mobile-scale={mobileScale} role="region" data-url={pdf}>
+    <p role="status">Loading {label}…</p>
+  </div>
+  <noscript><a href={pdf}>Open the original PDF</a></noscript>
+</main>
+</Base>
+<style>
+ main{height:100dvh;display:flex;flex-direction:column}
+ header{display:flex;align-items:center;gap:4px;padding:6px 2vw;color:var(--text-primary)}
+ h1{font:italic 500 clamp(21px,2.2vw,34px)/1 var(--font-heading);flex:1}
+ output{font:14px Manrope,sans-serif;font-variant-numeric:tabular-nums;color:var(--text-secondary);margin-right:10px;white-space:nowrap}
+ a,button{display:grid;place-items:center;color:inherit;font:24px/1 var(--font-body);width:44px;height:44px;cursor:pointer}
+ button:disabled{opacity:.35;cursor:default}
+ a:hover,button:enabled:hover{color:var(--accent)}
+ .pages{flex:1;overflow:auto;overscroll-behavior:contain;background:#19211c;scrollbar-color:#807868 #19211c}
+ .pages:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+ p{padding:2rem;text-align:center}
+ .pages :global(section){position:relative;background:#f6edda;margin:0 auto 12px;overflow:hidden;color-scheme:light}
+ .pages :global(canvas){display:block;width:100%;height:100%;mix-blend-mode:multiply}
+ .pages :global(.textLayer){position:absolute;inset:0;line-height:1;overflow:hidden;transform-origin:0 0;text-size-adjust:none;--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size))}
+ .pages :global(.textLayer :is(span,br)){position:absolute;white-space:pre;transform-origin:0 0;cursor:text;color:transparent;font-size:calc(var(--text-scale-factor)*var(--font-height));transform:rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(calc(1 / var(--min-font-size)))}
+ .pages :global(.textLayer ::selection){background:#b5787866;color:transparent}
+ @media(max-width:600px){h1{display:none}output{margin-right:auto}}
+</style>
+<script>
+ import {getDocument,GlobalWorkerOptions,TextLayer} from 'pdfjs-dist'
+ import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+ GlobalWorkerOptions.workerSrc=worker
+ async function init(){
+  const root=document.querySelector<HTMLElement>('[data-reader]')
+  if(!root)return
+  const area=root.querySelector<HTMLElement>('.pages')!
+  const status=area.querySelector('p')!
+  const [minus,plus]=root.querySelectorAll('button')
+  const indicator=root.querySelector('output')!
+  const job=getDocument({url:area.dataset.url!})
+  let zoom=1,width=0,height=0,aspect=1,closed=false
+  const active=new Map<HTMLElement,AbortController>()
+  const stop=(el:HTMLElement)=>{active.get(el)?.abort();active.delete(el);el.replaceChildren()}
+  const fail=()=>{if(!closed){status.hidden=false;status.textContent='This page could not load. Use the download arrow to read the original PDF.'}}
+  const visibility=new IntersectionObserver(entries=>{
+   for(const e of entries){
+    const el=e.target as HTMLElement
+    if(!e.isIntersecting)stop(el)
+    else if(!active.has(el))void paint(el)
+   }
+  },{root:area,rootMargin:'700px 0px'})
+  const resize=new ResizeObserver(layout)
+  document.addEventListener('astro:before-swap',()=>{
+   closed=true;resize.disconnect();visibility.disconnect()
+   active.forEach((_,el)=>stop(el));void job.destroy()
+  },{once:true})
+  const pages:HTMLElement[]=[]
+  function index(){
+   if(area.scrollHeight-area.scrollTop-area.clientHeight<2)return pages.length-1
+   return Math.max(0,Math.min(pages.length-1,Math.floor((area.scrollTop+area.clientHeight*.5)/(height+12))))
+  }
+  async function paint(el:HTMLElement){
+   const ctrl=new AbortController()
+   active.set(el,ctrl)
+   try{
+    const page=await (await job.promise).getPage(Number(el.dataset.page))
+    if(ctrl.signal.aborted)return
+    const scale=width/page.getViewport({scale:1}).width
+    const viewport=page.getViewport({scale})
+    const density=Math.min(Math.max(devicePixelRatio,1.5),2.5,3000/width)
+    const canvas=document.createElement('canvas')
+    canvas.width=Math.round(viewport.width*density);canvas.height=Math.round(viewport.height*density)
+    canvas.setAttribute('aria-hidden','true')
+    const layer=document.createElement('div')
+    layer.className='textLayer'
+    layer.style.setProperty('--total-scale-factor',String(scale))
+    const text=new TextLayer({container:layer,viewport,textContentSource:page.streamTextContent()})
+    const draw=page.render({canvas,viewport,transform:[density,0,0,density,0,0]})
+    ctrl.signal.addEventListener('abort',()=>{draw.cancel();text.cancel()},{once:true})
+    el.append(canvas,layer)
+    await Promise.all([draw.promise,text.render()])
+   }catch(e){if(!ctrl.signal.aborted){console.error(e);fail()}}
+  }
+  function layout(){
+   if(!pages.length||closed)return
+   // On narrow screens let the blank margins extend just beyond the viewport.
+   const w=Math.round(Math.min(950,area.clientWidth)*zoom*(area.clientWidth<600?Number(area.dataset.mobileScale):1))
+   if(w===width)return
+   // Keep the line at the center of the viewport in place when zooming.
+   // The gap between pages stays 12px at every scale.
+   const top=area.scrollTop<1
+   const bottom=area.scrollHeight-area.scrollTop-area.clientHeight<2
+   const center=area.scrollTop+area.clientHeight/2
+   const page=Math.floor(center/(height+12))
+   const fraction=height?Math.min(1,(center-page*(height+12))/height):0
+   const x=width?(area.scrollLeft+area.clientWidth/2)/Math.max(width,area.clientWidth):.5
+   width=w;height=Math.round(w*aspect)
+   visibility.disconnect()
+   for(const el of pages){
+    stop(el);el.style.width=width+'px';el.style.height=height+'px';visibility.observe(el)
+   }
+   area.scrollTop=top?0:bottom?area.scrollHeight:page*(height+12)+fraction*height-area.clientHeight/2
+   area.scrollLeft=(zoom === 1 ? .5 : x)*width-area.clientWidth/2
+   indicator.value=(index()+1)+' / '+pages.length
+   minus.disabled=zoom===1;plus.disabled=zoom===3
+  }
+  try{
+   const pdf=await job.promise
+   const viewport=(await pdf.getPage(1)).getViewport({scale:1})
+   aspect=viewport.height/viewport.width
+   indicator.value='1 / '+pdf.numPages
+   if(closed)return
+   status.hidden=true
+   for(let i=1;i<=pdf.numPages;i++){
+    const el=document.createElement('section')
+    el.dataset.page=String(i);el.setAttribute('aria-label','Page '+i)
+    pages.push(el);area.append(el)
+   }
+   area.onscroll=()=>{indicator.value=(index()+1)+' / '+pdf.numPages}
+   minus.onclick=()=>{zoom=Math.max(1,zoom-.5);layout()}
+   plus.onclick=()=>{zoom=Math.min(3,zoom+.5);layout()}
+   layout();resize.observe(area)
+  }catch(e){console.error(e);fail()}
+ }
+ document.addEventListener('astro:page-load',init)
+</script>

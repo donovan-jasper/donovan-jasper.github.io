@@ -1,0 +1,22 @@
+---
+import Docs from '../../../layouts/Docs.astro';
+import { artsSidebar } from '../../../data/sidebars';
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Arts', href: '/arts/' },
+  { label: 'Voice', href: '/arts/voice/' },
+  { label: 'Friends on the Other Side', href: '/arts/voice/friends-on-the-other-side/' },
+];
+---
+<Docs title="Friends on the Other Side" description="Donovan Jasper performs Friends on the Other Side. Randy Newman · Voice jury · March 14, 2025." sidebarItems={artsSidebar} breadcrumbs={breadcrumbs}>
+  <p class="credit">Randy Newman · <i>The Princess and the Frog</i></p>
+  <p>For the second half of my Stanford voice jury, I went from a heartbroken Italian lover in <a href="/arts/voice/o-del-mio-amato-ben/"><i>O del mio amato ben</i></a> to Dr. Facilier, a New Orleans fortune teller with a particularly persuasive sales pitch.</p>
+  <video controls playsinline preload="none" width="1920" height="1080"
+    poster="/images/covers/friends-on-the-other-side.webp" aria-label="Friends on the Other Side performed by Donovan Jasper"
+    src="/video/friends-on-the-other-side.mp4"></video>
+  <p class="credit">Voice jury · <time datetime="2025-03-14">March 14, 2025</time></p>
+</Docs>
+<style>
+  video { display:block; width:100%; height:auto; max-width:100%; margin-inline:auto; background:#101a15; }
+  .credit { margin-block:.75rem; color:var(--text-secondary); font-size:.95rem; }
+</style>

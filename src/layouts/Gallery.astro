@@ -1,0 +1,43 @@
+---
+import Base from './Base.astro';
+import Nav from '../components/Nav.astro';
+import GalleryTile from '../components/GalleryTile.astro';
+import galleries from '../data/galleries.json';
+interface Props {route: keyof typeof galleries}
+const {route}=Astro.props;
+const gallery=galleries[route];
+const hasSequence=gallery.items.some(item=>'images' in item || 'movie' in item);
+const latest='latest' in gallery?gallery.latest:null;
+// Pack complete rows in reading order, retaining each photograph's proportions.
+const items = [...gallery.items];
+const bands = [];
+while (items.length) {
+  const count = items.length === 4 ? 2 : Math.min(3,items.length);
+  const band = items.splice(0,count);
+  const columns = band.map(item=>{
+    const [w,h] = item.ratio.split('/').map(Number);
+    return `minmax(0,${w/h}fr)`;
+  }).join(' ');
+  bands.push({band,columns});
+}
+---
+<Base title={gallery.title}>
+ <Nav parent={gallery.parent} />
+ <main class:list={['gallery-page',latest?'has-latest':'collection',route.startsWith('tech')?'technical':'artistic']}>
+  <div class="gallery-heading"><h1 class="gallery-title">{gallery.title}</h1>{hasSequence&&<button class="photo-fade-toggle" aria-pressed="false" aria-label="Pause photos"><span aria-hidden="true"></span></button>}</div>
+  {latest&&<section class="latest-gallery" aria-label="Most recent"><h2>Most recent</h2><GalleryTile {...latest} eager /></section>}
+  <slot name="heading" />
+  <section class:list={['photo-grid',{'category-grid':route==='arts'||route==='tech'}]} aria-label={`Explore ${gallery.title}`}>
+   {latest ? gallery.items.map(item=><GalleryTile {...item} />) :
+    bands.map(({band,columns},n)=><div class="gallery-band" style={`--columns:${columns}`}>
+      {band.map(item=><GalleryTile {...item} eager={n===0} />)}
+    </div>)}
+  </section>
+  <slot />
+ </main>
+</Base>
+
+<script>
+ import {initTileMotion} from '../scripts/tileMotion';
+ document.addEventListener('astro:page-load',initTileMotion);
+</script>

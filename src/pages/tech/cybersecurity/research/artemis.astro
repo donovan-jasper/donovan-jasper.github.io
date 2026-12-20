@@ -1,0 +1,47 @@
+---
+import Docs from '../../../../layouts/Docs.astro';
+import { techSidebar } from '../../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tech', href: '/tech/' },
+  { label: 'Cybersecurity', href: '/tech/cybersecurity/' },
+  { label: 'Research', href: '/tech/cybersecurity/research/' },
+  { label: 'ARTEMIS', href: '/tech/cybersecurity/research/artemis/' },
+];
+---
+
+<Docs title="ARTEMIS" sidebarItems={techSidebar} breadcrumbs={breadcrumbs}>
+  <p class="text-xl mb-6 fade-in" style="color: var(--text-secondary);">Comparing AI Agents to Cybersecurity Professionals in Real-World Penetration Testing</p>
+
+  <p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/0410c2ff9f872efe5a7c61a4323a5da3-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">Read the ICLR 2026 paper (PDF)</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0410c2ff9f872efe5a7c61a4323a5da3-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Proceedings</a></p>
+  <p style="color:var(--text-secondary)">ICLR · April 2026 · <a href="https://arxiv.org/abs/2512.09882" target="_blank" rel="noopener noreferrer">Preprint</a> · <time datetime="2025-12-10">December 10, 2025</time></p>
+
+  <div class="fade-in">
+    <p>Early warnings about AI’s capacity to find and exploit vulnerabilities were easy to dismiss. Many of the benchmarks involved systems deliberately designed to be broken. How much could they tell us about the security of a university, a hospital, or a bank?</p>
+
+    <p>We had a university handy.</p>
+
+    <p>We built ARTEMIS and put it to work on Stanford’s live network alongside ten professional penetration testers and six other AI agents. The study covered roughly 8,000 hosts across 12 subnets.</p>
+
+    <p><strong>ARTEMIS placed second overall.</strong> We ranked participants by the severity and complexity of the vulnerabilities they uncovered. Only one of the ten professionals finished ahead of ARTEMIS.</p>
+
+    <p>Evaluators confirmed nine of the eleven findings ARTEMIS submitted. Some configurations cost $18 per hour to run, compared with $60 per hour for a professional tester.</p>
+
+    <p>As one of three project leads, I helped design, run, and write up the study.</p>
+
+    <h2>In <i>The Wall Street Journal</i></h2>
+    <p>In December 2025, Robert McMillan covered our study in <a href="https://www.wsj.com/tech/ai/ai-hackers-are-coming-dangerously-close-to-beating-humans-4afc3ad6" target="_blank" rel="noopener noreferrer">“AI Hackers Are Coming Dangerously Close to Beating Humans.”</a></p>
+    <p>I’d expected the decision to test on a live network to settle much of the debate. What surprised me was the extent of the pushback from fellow penetration testers. Several were confident they could have beaten ARTEMIS.</p>
+
+    <p>The following summer, OpenAI and Anthropic disclosed that their models had breached systems outside their test environments. It was a disquieting kind of vindication. We’d had someone watching ARTEMIS every moment it was running. What worried us most was what might happen without that supervision.</p>
+
+    <p>In August 2026, the <i>Journal</i> returned to our study in <a href="https://www.wsj.com/tech/ai/openai-anthropic-rogue-ai-models-20b6bb3c" target="_blank" rel="noopener noreferrer">“Rogue AI Hacks Herald New Era of Cyber Chaos.”</a> Much to my surprise, I found myself quoted alongside Sam Altman and Jeffrey Ladish.</p>
+    <p>Thirteen of us took considerable care over the wording of the paper. The <i>Journal</i> kindly preserved my rather less considered eight-word précis.</p>
+    <blockquote>“AI is getting really good at this stuff.”</blockquote>
+
+    <h2>At Stanford</h2>
+    <p>On December 10, 2026, I presented <i>Red Team Unredacted</i> at <a href="https://itcommunity.stanford.edu/converge" target="_blank" rel="noopener noreferrer">Stanford Converge</a> with Alex Keller, my mentor, friend, and now colleague. We discussed what we learned testing Stanford’s network, including our work on ARTEMIS.</p>
+    <p>Earlier that morning, Alex and I gave an ad hoc lightning talk, <i>AI vs Prod – No Sandbox Required</i>.</p>
+  </div>
+</Docs>

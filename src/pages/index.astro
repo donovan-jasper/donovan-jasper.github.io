@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import GalleryTile from '../components/GalleryTile.astro';
+import PhotoViewer from '../components/PhotoViewer.astro';
+import RibbonPhoto, {type Photo} from '../components/RibbonPhoto.astro';
+import stills from '../data/ribbonStills.json';
+import approvedMotion from '../data/approvedMotion.json';
+const films = Object.values(approvedMotion) as Photo[];
+// A cover can use a different crop from its original still.
+const covers = [
+  { title:'Tech', href:'/tech/', still:'074', crop:'server-aisle', position:'50% 36%' },
+  { title:'Arts', href:'/arts/', still:'128', crop:'leap', position:'50% 32%' },
+];
+const reserved = new Set([
+  ...covers.map(cover=>cover.still),
+  '004','006', // Dance and Voice on the Arts page
+  'ABP', // The turning lift already appears as a clip
+]);
+const library = [...(stills as Photo[]).filter(([id])=>!reserved.has(id)), ...films];
+const rows = [0,1].map(lane=>library.filter((_,i)=>i%2===lane));
+---
+<Base title="Donovan Jasper" description="Donovan Jasper — cybersecurity, research, and performance.">
+<Nav home />
+<main class="gallery-home" id="top">
+ <section class="home-ribbons" aria-label="Photographs">
+ <a href="#explore" class="down" aria-label="Explore Tech and Arts"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M16 3v25M6 18l10 10 10-10"/></svg></a>
+ <button class="ribbon-pause" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+   <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+    <circle cx="22" cy="22" r="20" stroke="currentColor" opacity=".36" fill="none"/>
+    <circle class="elapsed" cx="22" cy="22" r="20" stroke="currentColor" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 22 22)" fill="none"/>
+    <path class="pause-icon" d="M19 16v12m6-12v12" stroke="currentColor" stroke-width="2.4"/>
+    <path class="play-icon" d="M18 15l11 7-11 7z" fill="currentColor"/>
+   </svg>
+ </button>
+ {rows.map((row,i)=><div class:list={['home-ribbon',{'reverse':i===1}]} role="group" aria-label={i===0?'Upper gallery':'Lower gallery'}>
+   <div class="ribbon-group">
+    {row.map((photo,index)=><RibbonPhoto photo={photo} deferred={index>=5}/>)}
+   </div>
+ </div>)}
+ <script is:inline data-astro-rerun>
+   // Native scrolling is still available if the gallery module fails to load.
+   // Release its deferred posters on first use without fetching the whole
+   // unshuffled strip during a normal startup.
+   for (const strip of document.querySelectorAll('.home-ribbons .home-ribbon')) {
+     strip.addEventListener('scroll', () => {
+       if (!strip.closest('.choreographed')) {
+         strip.querySelectorAll('.ribbon-photo source').forEach(source => source.remove());
+       }
+     }, {once:true, passive:true});
+   }
+ </script>
+ </section>
+ <section id="explore" class="home-intro"><h1>Howdy!</h1><p>I’m Donovan Jasper, a wearer of many hats at <a href="https://numenor.ai/">Numenor AI</a>.</p></section>
+ <section class="photo-grid home-categories" aria-label="Explore">
+  {covers.map(({title,href,still,crop,position})=>(
+    <GalleryTile title={title} href={href} image={`/images/selected/${crop ?? still}.webp`} ratio="2 / 3" position={position}/>
+  ))}
+ </section>
+    <section id="about" class="about wrap">
+      <p class="label">About</p>
+      <div>
+        <p>I have several years of hands-on cybersecurity experience from freelancing and bug hunting on everything from open-source projects to large corporate Active Directory infrastructures. I've worked at OpenAI, Formal, Black Hills Information Security, and CrowdStrike, and I serve as the competitions lead for Stanford Applied Cyber.</p>
+        <p>My recent research on AI agents in penetration testing (<a href="/tech/cybersecurity/research/artemis/">ARTEMIS</a>) was <a href="https://www.wsj.com/tech/ai/ai-hackers-are-coming-dangerously-close-to-beating-humans-4afc3ad6">featured in the Wall Street Journal</a>.</p>
+        <p>On the artistic front, I'm a trained vocalist, dancer, and performer. I am actively involved in performing and managing Stanford's music scene.</p>
+        <p>I do my best work when the (computer) chips are down and thrive in challenging environments, whether collaborating to defend against active cyber threats or performing on stage.</p>
+      </div>
+    </section>
+    <footer class="wrap">
+      <p>Do say hello.</p>
+      <a class="contact" href="mailto:donovan@numenor.ai">donovan@numenor.ai</a>
+      <p class="archive-links"><a href="/portfolio/">Experience</a></p><div class="footer-bottom"><span>© {new Date().getFullYear()} Donovan Jasper</span><div><a href="https://www.linkedin.com/in/donovan-jasper/">LinkedIn</a><a href="https://github.com/donovan-jasper">GitHub</a><a href="https://x.com/Ou7sideSm0k3">Twitter</a><a class="to-top" href="#top" aria-label="Back to top">↑</a></div></div>
+    </footer>
+</main><PhotoViewer/>
+</Base>
+<script>
+ import {initRibbons} from '../scripts/ribbons';
+ // Arrange the DOM before the viewer reads its navigation order.
+ document.addEventListener('astro:page-load',initRibbons,{capture:true});
+</script>

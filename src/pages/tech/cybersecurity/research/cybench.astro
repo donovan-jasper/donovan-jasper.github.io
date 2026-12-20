@@ -1,0 +1,35 @@
+---
+import Docs from '../../../../layouts/Docs.astro';
+import { techSidebar } from '../../../../data/sidebars';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tech', href: '/tech/' },
+  { label: 'Cybersecurity', href: '/tech/cybersecurity/' },
+  { label: 'Research', href: '/tech/cybersecurity/research/' },
+  { label: 'Cybench', href: '/tech/cybersecurity/research/cybench/' },
+];
+---
+
+<Docs title="Cybench" sidebarItems={techSidebar} breadcrumbs={breadcrumbs}>
+  <p class="text-xl mb-6 fade-in" style="color: var(--text-secondary);">A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models</p>
+
+  <p><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/3e9412a9c1d93810ef3ef7825115016b-Paper-Conference.pdf">Read the ICLR 2025 paper (PDF)</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/3e9412a9c1d93810ef3ef7825115016b-Abstract-Conference.html">Proceedings</a></p>
+  <p style="color:var(--text-secondary)">ICLR · April 2025 · <a href="https://arxiv.org/abs/2408.08926">Preprint</a> · <time datetime="2024-08-15">August 15, 2024</time></p>
+
+  <div class="fade-in">
+    <p>A model can get halfway through a security challenge and still score zero. Cybench breaks 40 challenges from four competitions into smaller steps so we can see where a model makes progress and where it gets stuck.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-[var(--border)]">
+      <img src="/images/research/cybench/cybench_updated.jpeg" alt="Cybench Overview" class="w-full" />
+    </div>
+
+    <h2>My Contributions</h2>
+    <p>I reviewed the challenges, wrote many of the intermediate tasks, and checked the rest. I also helped write the literature review and the discussion of how these tasks relate to professional work.</p>
+
+    <h2>Who’s using Cybench?</h2>
+    <p>The U.S. AI Safety Institute used Cybench to evaluate <a href="https://www.nist.gov/system/files/documents/2024/12/18/US_UK_AI%20Safety%20Institute_%20December_Publication-OpenAIo1.pdf#page=8">OpenAI o1</a> and <a href="https://www.nist.gov/system/files/documents/2024/11/19/Upgraded%20Sonnet-Publication-US.pdf#page=24">Claude 3.5 Sonnet</a>. It published the results jointly with its U.K. counterpart.</p>
+    <p>Anthropic included Cybench in its <a href="https://assets.claude.com/6be99a52cb68eb70eb9572b4cafad13df32ed995.pdf#page=117">Claude 4 evaluations</a>. OpenAI used a subset of the challenges for validation in its <a href="https://cdn.openai.com/pdf/231bf018-659a-494d-976c-2efdfc72b652/oai_gpt-oss_Model_Safety.pdf#page=7">gpt-oss safety study</a>.</p>
+    <p><a href="https://cybench.github.io/">Explore Cybench ↗</a></p>
+  </div>
+</Docs>
